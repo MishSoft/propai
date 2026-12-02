@@ -36,13 +36,13 @@ export default function Activity({ data }: ActivityProps) {
         </h2>
       </div>
 
-      <div className='glass-card my-5 overflow-hidden bg-white/90 border-slate-100 shadow-xl shadow-slate-200/50'>
+      <div className=' my-5 overflow-hidden bg-white/90  hover:shadow-xl shadow-purple-400/10  hover:scale-101 transition-[scale, border] duration-200 rounded-2xl border border-gray-200/60'>
         {data && data.length > 0 ? (
           data.map((item) => (
             <ActivityCard
               key={item.id}
               icon={FaBuilding}
-              text={`${t('new_listing')}: ${item.street}`}
+              text={item.street}
               time={formatDistanceToNow(new Date(item.createdAt), {
                 addSuffix: true,
                 locale: getLocale()

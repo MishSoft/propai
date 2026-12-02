@@ -36,7 +36,6 @@ export default function Page() {
   const streetOptions = useMemo(() => getStreetOptions(listings, filters.city), [listings, filters.city]);
   const filteredListings = useMemo(() => filterListings(listings, filters), [listings, filters]);
 
-  // Changing the city drops a selected street that does not exist in the new city.
   const updateFilters = useCallback((patch: Partial<ListingFilters>) => {
     setFilters((prev) => {
       const next = { ...prev, ...patch };
@@ -119,7 +118,7 @@ export default function Page() {
         />
       )}
 
-      <div className='max-w-7xl mx-auto px-4 sm:px-0'>
+      <div className='max-w-350 mx-auto px-4 sm:px-0'>
         {status === 'loading' && (
           <ListingListSkeleton label={common('loading')} />
         )}
@@ -143,9 +142,9 @@ export default function Page() {
         )}
 
         {status === 'ready' && filteredListings.length > 0 && (
-          <div className='w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 pb-32'>
+          <div className='w-full grid  grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 pb-32'>
             {filteredListings.map((item) => (
-              <div key={item.id} className="flex justify-center min-w-0">
+              <div key={item.id} className="flex justify-center min-w-0 ">
                 <ListingItem item={item} onDeleted={handleListingDeleted} />
               </div>
             ))}

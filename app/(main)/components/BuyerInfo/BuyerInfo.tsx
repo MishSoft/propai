@@ -10,7 +10,6 @@ export default function BuyerInfo() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // მონაცემების წამოღება
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
@@ -26,18 +25,15 @@ export default function BuyerInfo() {
     fetchBuyers();
   }, []);
 
-  // 1. დავამატოთ წაშლის ფუნქცია
   const handleDeleteBuyer = (id: string) => {
     setBuyers((prev) => prev.filter((b) => b.id !== id));
   };
 
-  // მოდალის გახსნის ფუნქცია
   const handleViewDetails = (buyer: Buyer) => {
     setSelectedBuyer(buyer);
     setIsModalOpen(true);
   };
 
-  // მოდალის დახურვის ფუნქცია
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setTimeout(() => setSelectedBuyer(null), 300);
@@ -46,21 +42,22 @@ export default function BuyerInfo() {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-100">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-purple-600"></div>
+        <div className="relative flex items-center justify-center h-10 w-10">
+          <span className="absolute inset-0 rounded-full border-2 border-purple-500/20" />
+          <span className="h-10 w-10 animate-spin rounded-full border-2 border-transparent border-t-purple-600 border-r-purple-500/50" />
+        </div>
       </div>
     );
   }
 
   return (
     <section className="w-full">
-      {/* 2. აქ გადავცემთ onDelete ფუნქციას */}
       <BuyerList
         buyers={buyers}
         onViewDetails={handleViewDetails}
         onDelete={handleDeleteBuyer}
       />
 
-      {/* პოპაპი (მოდალი) */}
       <BuyerModal
         buyer={selectedBuyer}
         isOpen={isModalOpen}

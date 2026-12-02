@@ -42,35 +42,48 @@ export default function SideLinks({ onNavigate, isDesktop }: SideLinksProps) {
             key={link.id}
             href={link.href}
             onClick={onNavigate}
-            className={`flex relative items-center rounded-2xl text-sm font-bold px-3.5 py-4 ${hasHydrated ? "transition-[gap,background-color,color,box-shadow,transform]" : "transition-none"} ${transitionClass} group ${isDesktopCollapsed ? "gap-0" : "gap-3.5"
+            aria-label={link.title}
+            className={`flex relative items-center rounded-2xl text-sm font-bold ${hasHydrated
+              ? "transition-[width,height,gap,padding,margin,background-color,color,border-color,box-shadow,transform]"
+              : "transition-none"
+              } ${transitionClass} group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 ${isDesktopCollapsed
+                ? "w-12 h-12 p-0 mx-auto justify-center gap-0"
+                : "w-full px-3.5 py-4 gap-3.5"
               } ${isActive
-                ? "bg-purple-600 text-white shadow-lg shadow-purple-600/30 active:scale-95"
-                : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-linear-to-b from-purple-600 to-purple-700 text-white border border-purple-500/40 shadow-xs active:scale-[0.98]"
+                : "text-slate-600 border border-transparent hover:bg-linear-to-b hover:from-white hover:to-slate-50/70 hover:border-slate-200/75 hover:text-slate-900 shadow-2xs"
               }`}
           >
             {isDesktopCollapsed && (
               <span
-                className={`pointer-events-none opacity-0 group-hover:opacity-100 absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap text-xs font-semibold bg-gray-900 border border-gray-800 px-3 py-1.5 rounded-xl text-white shadow-lg ${
-                  hasHydrated
-                    ? "transition-opacity duration-200"
-                    : "transition-none duration-0"
-                }`}
+                className={`pointer-events-none opacity-0 group-hover:opacity-100 absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap text-xs font-bold bg-slate-900/95 border border-slate-800 px-3 py-1.5 rounded-xl text-white shadow-xl backdrop-blur-xs ${hasHydrated
+                  ? "transition-opacity duration-200"
+                  : "transition-none duration-0"
+                  }`}
               >
                 {link.title}
               </span>
             )}
 
             <span
-              className={`shrink-0 ${hasHydrated ? "transition-transform duration-200" : "transition-none duration-0"} ${!isActive && "group-hover:scale-110"
+              className={`shrink-0 inline-flex items-center justify-center ${hasHydrated
+                ? "transition-[transform,color] duration-200"
+                : "transition-none duration-0"
+                } ${isActive
+                  ? "text-white"
+                  : "text-slate-400 group-hover:text-purple-600 group-hover:scale-105"
                 }`}
             >
               {link.icon}
             </span>
 
             <span
-              className={`min-w-0 tracking-tight text-xs whitespace-nowrap overflow-hidden ${hasHydrated ? "transition-[max-width,opacity] duration-300" : "transition-none duration-0"} ${isDesktopCollapsed
-                ? "max-w-0 opacity-0"
-                : "max-w-44 opacity-100"
+              className={`min-w-0 tracking-tight text-xs whitespace-nowrap overflow-hidden ${hasHydrated
+                ? "transition-[max-width,opacity] duration-300"
+                : "transition-none duration-0"
+                } ${isDesktopCollapsed
+                  ? "max-w-0 opacity-0 hidden"
+                  : "max-w-44 opacity-100"
                 }`}
             >
               {link.title}
@@ -78,9 +91,12 @@ export default function SideLinks({ onNavigate, isDesktop }: SideLinksProps) {
 
             {isActive && (
               <div
-                className={`shrink-0 rounded-full bg-white shadow-sm animate-pulse ${hasHydrated ? "transition-[width,height,opacity,margin] duration-300" : "transition-none duration-0"} ${isDesktopCollapsed
-                  ? "w-0 h-0 opacity-0 ml-0"
-                  : "w-1.5 h-1.5 opacity-100 ml-auto"
+                className={`shrink-0 rounded-full bg-white/95 shadow-2xs ${hasHydrated
+                  ? "transition-[width,height,opacity,margin] duration-300"
+                  : "transition-none duration-0"
+                  } ${isDesktopCollapsed
+                    ? "hidden"
+                    : "w-1.5 h-1.5 opacity-100 ml-auto"
                   }`}
               />
             )}

@@ -26,7 +26,6 @@ export const BuyerList: React.FC<BuyerListProps> = ({ buyers, onViewDetails, onD
   }
 
   return (
-    /* შევცვალეთ gap-8 -> gap-4 მობილურზე, gap-6/8 დიდზე. დავამატეთ w-full */
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
       {buyers.map((buyer) => (
         <BuyerCard

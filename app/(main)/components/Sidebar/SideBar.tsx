@@ -12,7 +12,6 @@ import SideLinks from "./SideLinks";
 import SignOutBtn from "./SignOutBtn";
 import Skeleton from "./Skeleton";
 
-
 const DESKTOP_QUERY = "(min-width: 1280px)";
 const MENU_BUTTON_ID = "propai-menu-toggle-btn";
 const FOCUSABLE_SELECTOR =
@@ -29,9 +28,9 @@ export default function SideBar() {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const [isDesktop, setIsDesktop] = useState(false);
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
   const [isSidebarReady, setIsSidebarReady] = useState(false);
-  const hasHydrated = useUiStore((state) => state._hasHydrated)
+  const hasHydrated = useUiStore((state) => state._hasHydrated);
   const isDesktopCollapsed = isDesktop && isSidebarCollapsed;
   const sidebarTransition = hasHydrated
     ? "transition-[width,transform,visibility] duration-300 motion-reduce:transition-none"
@@ -149,85 +148,88 @@ export default function SideBar() {
   }, [isSidebarOpen, isDesktop, dismiss]);
 
   const handleSidebarOpen = () => {
-    if (!isDesktop) return
+    if (!isDesktop) return;
     toggleSidebarCollapsed();
-  }
+  };
 
   return (
     <>
-      {
-        !isSidebarReady ? (
-          <Skeleton />
-        ) : (
-          <>
-            {/* Dimmed backdrop overlay behind drawer on mobile/tablet */}
-            <div
-              onClick={dismiss}
-              aria-hidden="true"
-              className={`fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 ${backdropTransition} xl:hidden ${isSidebarOpen
-                ? "opacity-100  pointer-events-auto"
-                : "opacity-0 pointer-events-none"
-                }`}
-            />
+      {!isSidebarReady ? (
+        <Skeleton />
+      ) : (
+        <>
+          {/* Dimmed backdrop overlay behind drawer on mobile/tablet */}
+          <div
+            onClick={dismiss}
+            aria-hidden="true"
+            className={`fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 ${backdropTransition} xl:hidden ${isSidebarOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+              }`}
+          />
 
-            {/* Sidebar container: modal dialog on mobile/tablet, plain navigation landmark on desktop */}
-            <aside
-              {...sidebarSemantics}
-              ref={sidebarRef}
-              id="propai-sidebar-nav"
-              aria-label={t("mainNavigation")}
-              className={`fixed left-0 top-0 h-full w-64 bg-white border-r border-slate-100 flex flex-col items-center z-50 ${sidebarTransition} xl:translate-x-0 ${isDesktopCollapsed ? "xl:w-20" : "xl:w-64"
-                } ${isSidebarOpen
-                  ? "translate-x-0 shadow-2xl"
-                  : "-translate-x-full max-xl:invisible"
-                }`}
-            >
-              <div className="flex flex-col w-full">
-                {
-                  isDesktop && (
-                    <div
-                      className={`border-b border-gray-100 py-3 flex items-center justify-end ${
-                        hasHydrated
-                          ? "transition-[padding] duration-300 motion-reduce:transition-none"
-                          : "transition-none duration-0"
-                      } ${isDesktopCollapsed ? "xl:pr-7.75" : "xl:pr-5"}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={handleSidebarOpen}
-                        className="cursor-pointer"
-                      >
-                        <GoSidebarCollapse size={18} />
-                      </button>
-                    </div>
-                  )
-                }
-                <div className="w-full mb-8 mt-5 flex items-center justify-between px-3">
-                  <Logo isDesktop={isDesktop} />
-                  {/* Close button for mobile/tablet */}
+          {/* Sidebar container: modal dialog on mobile/tablet, plain navigation landmark on desktop */}
+          <aside
+            {...sidebarSemantics}
+            ref={sidebarRef}
+            id="propai-sidebar-nav"
+            aria-label={t("mainNavigation")}
+            className={`fixed left-0 top-0 h-full w-64 bg-linear-to-b from-white via-white to-slate-50/50 border-r border-slate-200/80 flex flex-col items-center z-50 ${sidebarTransition} xl:translate-x-0 ${isDesktopCollapsed ? "xl:w-20" : "xl:w-64"
+              } ${isSidebarOpen
+                ? "translate-x-0 shadow-xl"
+                : "-translate-x-full max-xl:invisible"
+              }`}
+          >
+            <div className="flex flex-col  w-full">
+              {isDesktop && (
+                <div
+                  className={`border-b   border-slate-200/70 py-3 flex items-center justify-end ${hasHydrated
+                    ? "transition-[padding] duration-300 motion-reduce:transition-none"
+                    : "transition-none duration-0"
+                    } ${isDesktopCollapsed ? "xl:pr-6" : "xl:pr-5"}`}
+                >
                   <button
-                    ref={closeButtonRef}
                     type="button"
-                    onClick={dismiss}
-                    aria-label={t("closeMenu")}
-                    className="xl:hidden p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 cursor-pointer"
+                    onClick={handleSidebarOpen}
+                    aria-label={t("mainNavigation")}
+                    className="p-1.5 rounded-lg  text-slate-400 hover:text-purple-600 hover:bg-purple-50/70 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1"
                   >
-                    <RiCloseLine size={24} aria-hidden="true" />
+                    <GoSidebarCollapse
+                      size={18}
+                      className={`transition-transform duration-300 ${isDesktopCollapsed ? "rotate-180 text-purple-600" : ""
+                        }`}
+                    />
                   </button>
                 </div>
-              </div>
+              )}
 
-              <div className="flex-1 w-full px-4   custom-scrollbar">
-                <SideLinks onNavigate={closeSidebar} isDesktop={isDesktop} />
+              <div className="w-full mb-8 mt-5 flex items-center justify-between px-3">
+                <div className="flex-1 min-w-0">
+                  <Logo isDesktop={isDesktop} />
+                </div>
+                {/* Close button for mobile/tablet */}
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={dismiss}
+                  aria-label={t("closeMenu")}
+                  className="xl:hidden p-2 rounded-xl text-slate-400 hover:text-purple-600 hover:bg-purple-50/70 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 cursor-pointer"
+                >
+                  <RiCloseLine size={24} aria-hidden="true" />
+                </button>
               </div>
+            </div>
 
-              <div className="w-full px-4 mt-auto py-3 border-t border-slate-100">
-                <SignOutBtn isDesktop={isDesktop} />
-              </div>
-            </aside>
-          </>
-        )
-      }
+            <div className="flex-1 w-full px-4 custom-scrollbar">
+              <SideLinks onNavigate={closeSidebar} isDesktop={isDesktop} />
+            </div>
+
+            <div className="w-full px-4 mt-auto py-3 border-t border-slate-200/70">
+              <SignOutBtn isDesktop={isDesktop} />
+            </div>
+          </aside>
+        </>
+      )}
     </>
   );
 }

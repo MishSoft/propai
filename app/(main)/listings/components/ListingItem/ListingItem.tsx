@@ -69,8 +69,10 @@ export default function ListingItem({ item, isPublic = false, onDeleted }: Listi
 
   return (
     <>
-      <article className={`group w-full glass-card overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col bg-white/90 shadow-2xl shadow-slate-200/50 border-slate-100 ${isDeleting ? 'opacity-50 grayscale' : ''}`}>
-
+      <article
+        className={`group w-full glass-card overflow-hidden rounded-2xl border border-slate-200/80 hover:border-purple-200/90 hover:-translate-y-0.5 transition-all duration-300 ease-out flex flex-col bg-linear-to-b from-white to-slate-50/40 shadow-xs hover:shadow-md ${isDeleting ? 'opacity-50 grayscale pointer-events-none' : ''
+          }`}
+      >
         <ListingCardMedia
           category={item.category}
           images={item.images}
@@ -82,23 +84,32 @@ export default function ListingItem({ item, isPublic = false, onDeleted }: Listi
 
         <div className='p-4 sm:p-6 flex flex-col flex-1 min-w-0'>
           <div className='flex flex-wrap items-center justify-between gap-2 mb-4 min-w-0'>
-            <h2 className='min-w-0 truncate text-xl sm:text-2xl font-black text-slate-900 tracking-tighter'>
+            <h2 className='min-w-0 truncate text-xl sm:text-2xl font-black text-slate-900 tracking-tighter tabular-nums'>
               ${item.price.toLocaleString()}
             </h2>
-            <div className='shrink-0 flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full border border-emerald-100'>
-              <FaArrowTrendUp size={10} />
-              <span className='text-[10px] font-black uppercase tracking-wider whitespace-nowrap'>{t('market_value')}</span>
+            <div className='shrink-0 flex items-center gap-1.5 px-3 py-1 bg-emerald-50/90 text-emerald-700 rounded-full border border-emerald-200/70 ring-1 ring-emerald-200/40'>
+              <FaArrowTrendUp size={10} className='text-emerald-600' />
+              <span className='text-[10px] font-black uppercase tracking-wider whitespace-nowrap'>
+                {t('market_value')}
+              </span>
             </div>
           </div>
 
           <div className='flex items-center gap-2 text-slate-500 mb-6 min-w-0'>
             <HiOutlineMapPin size={18} className='text-purple-600 shrink-0' />
-            <p className='min-w-0 text-sm font-bold truncate tracking-tight' title={`${item.street}, ${item.city}`}>{item.street}, {item.city}</p>
+            <p
+              className='min-w-0 text-sm font-bold text-slate-600 truncate tracking-tight'
+              title={`${item.street}, ${item.city}`}
+            >
+              {item.street}, {item.city}
+            </p>
           </div>
 
           <ListingCardStats beds={item.beds} baths={item.baths} sqft={item.sqft} />
 
           <button
+            type='button'
+            disabled={isDeleting}
             onClick={() => {
               if (isPublic) {
                 router.push(`/listings/${item.id}`);
@@ -106,13 +117,17 @@ export default function ListingItem({ item, isPublic = false, onDeleted }: Listi
                 openDetails(item);
               }
             }}
-            className='mt-auto flex items-center justify-center gap-3 w-full py-4 bg-purple-600 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:bg-slate-900 transition-all duration-300 shadow-xl shadow-purple-600/20 active:scale-95 cursor-pointer group/btn'
+            className='mt-auto flex items-center justify-center gap-3 w-full py-4 bg-linear-to-b from-purple-600 to-purple-700 text-white text-xs font-black uppercase tracking-widest rounded-xl hover:from-purple-500 hover:to-purple-600 transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 cursor-pointer group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed'
           >
-            {isDeleting ? common('deleting') : t('view_full_details')}
-            <MdArrowRightAlt size={22} className='group-hover/btn:translate-x-1 transition-transform' />
+            <span>{isDeleting ? common('deleting') : t('view_full_details')}</span>
+            <MdArrowRightAlt
+              size={22}
+              className='group-hover/btn:translate-x-1 transition-transform duration-200'
+            />
           </button>
         </div>
       </article>
+
       <ConfirmDialog
         isOpen={isDeleteDialogOpen}
         title={common('confirm_delete')}

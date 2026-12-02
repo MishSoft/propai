@@ -18,6 +18,7 @@ function BuyersPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const buyerIdParam = searchParams.get('buyerId');
+
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
@@ -43,7 +44,6 @@ function BuyersPageContent() {
         if (ignore) return;
 
         if (!res.ok) {
-          // Missing, deleted, or not owned by the current user: drop the stale param.
           router.replace('/buyers');
           return;
         }
@@ -78,25 +78,29 @@ function BuyersPageContent() {
   };
 
   return (
-    <section className="px-0 sm:px-6 py-0 sm:py-6 w-full overflow-x-hidden">
+    <section className=" w-full overflow-x-hidden">
+      <header className="relative flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6 mb-6 sm:mb-10 pb-6 border-b border-slate-200/70">
+        <div className="pointer-events-none absolute -top-4 left-0 right-1/2 h-24 bg-linear-to-r from-purple-500/5 via-slate-500/5 to-transparent blur-2xl" />
 
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6 mb-6 sm:mb-10">
-        <div className="flex flex-col gap-1.5 sm:gap-2 min-w-0 flex-1 overflow-hidden">
+        <div className="relative flex flex-col gap-1.5 sm:gap-2 pl-4 min-w-0 flex-1 overflow-hidden">
+          <span className="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-linear-to-b from-purple-500/80 via-purple-400/40 to-slate-200" />
+
           {loading ? (
             <>
               <h1 className="sr-only">{t('title')}</h1>
               <div aria-hidden="true" className="animate-pulse flex flex-col gap-1.5 sm:gap-2">
-                <div className="h-7 sm:h-10 w-48 sm:w-72 rounded-md bg-slate-200" />
-                <div className="h-3 sm:h-4 w-36 sm:w-48 rounded-md bg-slate-100" />
+                <div className="h-7 sm:h-10 w-48 sm:w-72 rounded-xl bg-linear-to-r from-slate-200/90 via-slate-100 to-slate-200/90" />
+                <div className="h-3 sm:h-4 w-36 sm:w-48 rounded-lg bg-slate-100" />
               </div>
             </>
           ) : (
             <>
-              <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tighter uppercase">
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tighter uppercase bg-linear-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent">
                 {t('title')}
               </h1>
-              <p className="min-h-4 text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wide opacity-70">
-                {t('active_clients_count', { count: buyers.length })}
+              <p className="min-h-4 flex items-center gap-2 text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wide tabular-nums">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-500/80 shrink-0" />
+                <span>{t('active_clients_count', { count: buyers.length })}</span>
               </p>
             </>
           )}
