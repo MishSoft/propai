@@ -3,10 +3,17 @@ import bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { isValidPhoneNumber } from "@/lib/phone";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { password_validation } from "@/lib/validations/password.schema";
-import { SafeParseSuccess, SafeParseError } from "zod";
 
 export async function POST(req: Request) {
+  const rateLimited = checkRateLimit(getClientIp(req), {
+    key: "register",
+    limit: 5,
+    windowMs: 15 * 60 * 1000,
+  });
+  if (rateLimited) return rateLimited;
+
   let body: unknown;
 
   try {
@@ -118,5 +125,3 @@ export async function POST(req: Request) {
     );
   }
 }
-
-

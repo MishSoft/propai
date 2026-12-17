@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { handleApiError } from "@/lib/auth-helpers";
 import db from "@/lib/db";
 import { logger } from "@/lib/logger";
-import { handleApiError } from "@/lib/auth-helpers";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { contactSchema } from "@/lib/validations/contact.schema";
 
 export async function POST(
@@ -9,9 +10,28 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const rateLimited = checkRateLimit(getClientIp(req), {
+      key: "contact",
+      limit: 5,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (rateLimited) return rateLimited;
+
     const { id: agentId } = await params;
 
     const body = await req.json().catch(() => null);
+
+    // Honeypot spam trap: bots often auto-fill hidden fields like "website".
+    if (
+      body &&
+      typeof body === "object" &&
+      "website" in body &&
+      typeof (body as { website?: unknown }).website === "string" &&
+      (body as { website: string }).website.trim().length > 0
+    ) {
+      return NextResponse.json({ success: true }, { status: 200 });
+    }
+
     const result = contactSchema.safeParse(body);
 
     if (!result.success) {
