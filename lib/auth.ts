@@ -1,15 +1,16 @@
 // lib/auth.ts — the single NextAuth configuration shared by the route handler and getServerSession.
-import type { NextAuthOptions, Session, User } from "next-auth";
-import GoogleProvider from "next-auth/providers/google";
-import type { GoogleProfile } from "next-auth/providers/google";
-import FacebookProvider from "next-auth/providers/facebook";
-import type { FacebookProfile } from "next-auth/providers/facebook";
-import CredentialsProvider from "next-auth/providers/credentials";
+
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import db from "@/lib/db";
 import bcrypt from "bcrypt";
-import { logger } from "@/lib/logger";
+import type { NextAuthOptions, Session, User } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import type { FacebookProfile } from "next-auth/providers/facebook";
+import FacebookProvider from "next-auth/providers/facebook";
+import type { GoogleProfile } from "next-auth/providers/google";
+import GoogleProvider from "next-auth/providers/google";
 import { normalizeEmail } from "@/lib/auth-shared";
+import db from "@/lib/db";
+import { logger } from "@/lib/logger";
 import {
   currentAuthTime,
   getSessionDeadlineMs,

@@ -9,14 +9,12 @@ export const PLAN_LIMITS = {
 export async function checkAndIncrementAiUsage(userId: string) {
   const user = await db.user.findUnique({
     where: { id: userId },
-    // @ts-ignore
     select: { aiUsageCount: true, lastAiReset: true, plan: true },
   });
 
   if (!user) throw new Error("User not found");
 
   const now = new Date();
-  // @ts-ignore
   const lastReset = new Date(user.lastAiReset);
   // Reset if it's a new day (UTC)
   const isNewDay =
@@ -24,13 +22,11 @@ export async function checkAndIncrementAiUsage(userId: string) {
     now.getUTCMonth() !== lastReset.getUTCMonth() ||
     now.getUTCDate() !== lastReset.getUTCDate();
 
-  // @ts-ignore
   let currentCount = user.aiUsageCount;
   if (isNewDay) {
     currentCount = 0;
     await db.user.update({
       where: { id: userId },
-      // @ts-ignore
       data: { aiUsageCount: 0, lastAiReset: now },
     });
   }
@@ -47,7 +43,6 @@ export async function checkAndIncrementAiUsage(userId: string) {
   // Increment usage
   await db.user.update({
     where: { id: userId },
-    // @ts-ignore
     data: { aiUsageCount: { increment: 1 } },
   });
 

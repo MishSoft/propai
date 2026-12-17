@@ -1,23 +1,36 @@
 import { NextResponse } from "next/server";
+import { handleApiError, requireAuth } from "@/lib/auth-helpers";
 import db from "@/lib/db";
-import { requireAuth, handleApiError } from "@/lib/auth-helpers";
 import { logger } from "@/lib/logger";
-
-// BigInt serialization global fix
-(BigInt.prototype as any).toJSON = function () {
-  return Number(this);
-};
+import { createListingSchema } from "@/lib/validations/listing.schema";
 
 export async function POST(req: Request) {
   try {
     const user = await requireAuth();
-    const body = await req.json();
+
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
+
+    const parsed = createListingSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: parsed.error.issues[0]?.message ?? "Invalid listing data",
+          issues: parsed.error.flatten().fieldErrors,
+        },
+        { status: 400 },
+      );
+    }
 
     const planLimits: Record<string, number> = {
       lite: 5,
       agent: 20,
       pro: 50,
-      ultimate: 100
+      ultimate: 100,
     };
 
     const userPlan = (user.plan || "lite").toLowerCase();
@@ -29,7 +42,9 @@ export async function POST(req: Request) {
 
     if (currentPostsCount >= limit) {
       logger.warn(`User ${user.id} reached post limit (${limit})`);
-      throw new Error(`Forbidden: You have reached your limit (${limit} posts). Upgrade your plan.`);
+      throw new Error(
+        `Forbidden: You have reached your limit (${limit} posts). Upgrade your plan.`,
+      );
     }
 
     const {
@@ -44,33 +59,27 @@ export async function POST(req: Request) {
       category,
       propertyType,
       condition,
-      floor
-    } = body;
-
-    const safePrice = Math.round(Number(price)) || 0;
-    const safeBeds = Number(rooms) || 0;
-    const safeBaths = Number(baths) || 0;
-    const safeSqft = Number(sqft) || 0;
-    const safeFloor = Number(floor) || 1;
+      floor,
+    } = parsed.data;
 
     const newPost = await db.post.create({
       data: {
-        title: street || "No Title",
-        city: city || "Unknown",
-        street: street || "Unknown",
-        price: BigInt(safePrice),
-        beds: safeBeds,
-        baths: safeBaths,
-        sqft: safeSqft,
-        floor: safeFloor,
-        category: category || "Sale",
-        propertyType: propertyType || "Apartment",
-        condition: condition || "New",
-        description: description || "",
-        images: images || [],
+        title: street,
+        city,
+        street,
+        price: BigInt(price),
+        beds: rooms,
+        baths,
+        sqft,
+        floor,
+        category,
+        propertyType,
+        condition,
+        description,
+        images,
         author: {
-          connect: { id: user.id }
-        }
+          connect: { id: user.id },
+        },
       },
       include: {
         author: {
@@ -78,15 +87,17 @@ export async function POST(req: Request) {
             name: true,
             phone: true,
             image: true,
-            role: true
-          }
-        }
-      }
+            role: true,
+          },
+        },
+      },
     });
 
     logger.info(`New listing created: ${newPost.id} by user ${user.id}`);
-    return NextResponse.json(newPost, { status: 201 });
-
+    return NextResponse.json(
+      { ...newPost, price: Number(newPost.price) },
+      { status: 201 },
+    );
   } catch (error) {
     return handleApiError(error);
   }
@@ -98,7 +109,7 @@ export async function GET() {
 
     const listings = await db.post.findMany({
       where: { authorId: user.id },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       select: {
         id: true,
         title: true,
@@ -122,13 +133,18 @@ export async function GET() {
             name: true,
             phone: true,
             image: true,
-            role: true
-          }
-        }
-      }
+            role: true,
+          },
+        },
+      },
     });
 
-    return NextResponse.json(listings, { status: 200 });
+    const serializedListings = listings.map((listing) => ({
+      ...listing,
+      price: Number(listing.price),
+    }));
+
+    return NextResponse.json(serializedListings, { status: 200 });
   } catch (error) {
     return handleApiError(error);
   }

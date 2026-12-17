@@ -1,7 +1,7 @@
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { IconType } from 'react-icons';
-import { FiChevronRight } from 'react-icons/fi'; // სურვილისამებრ, ლამაზი დეტალისთვის
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import type { IconType } from "react-icons";
+import { FiChevronRight } from "react-icons/fi"; // სურვილისამებრ, ლამაზი დეტალისთვის
 
 interface ActivityCardProps {
   icon: IconType;
@@ -9,8 +9,12 @@ interface ActivityCardProps {
   time: string;
 }
 
-export default function ActivityCard({ icon: Icon, text, time }: ActivityCardProps) {
-  const t = useTranslations('Dashboard');
+export default function ActivityCard({
+  icon: Icon,
+  text,
+  time,
+}: ActivityCardProps) {
+  const t = useTranslations("Dashboard");
 
   return (
     <Link
@@ -29,7 +33,7 @@ export default function ActivityCard({ icon: Icon, text, time }: ActivityCardPro
             className="text-md flex items-center gap-1.5 font-bold text-slate-900 truncate"
             title={text}
           >
-            <span className="shrink-0">{t('new_listing')}:</span>
+            <span className="shrink-0">{t("new_listing")}:</span>
             <span className="text-sm font-medium capitalize text-slate-600 truncate transition-colors duration-200 group-hover:text-slate-900">
               {text}
             </span>

@@ -1,14 +1,14 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
+import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
-import SettingsClient from "../components/Settings/SettingsClient";
+import { DEFAULT_AI_TONE, isAiTone } from "@/lib/ai-tone";
 import { authOptions } from "@/lib/auth";
 import db from "@/lib/db";
-import { DEFAULT_AI_TONE, isAiTone } from "@/lib/ai-tone";
+import SettingsClient from "../components/Settings/SettingsClient";
 
 export default async function SettingsPage() {
   const session = await getServerSession(authOptions);
-  const t = await getTranslations('Settings');
+  const t = await getTranslations("Settings");
 
   if (!session?.user) {
     redirect("/login");
@@ -17,11 +17,16 @@ export default async function SettingsPage() {
   const dbUser = await db.user.findUnique({
     where: { id: session.user.id },
     select: {
-      name: true, phone: true, image: true, aiTone: true, password: true, accounts: {
+      name: true,
+      phone: true,
+      image: true,
+      aiTone: true,
+      password: true,
+      accounts: {
         select: {
-          provider: true
-        }
-      }
+          provider: true,
+        },
+      },
     },
   });
   const aiTone = isAiTone(dbUser?.aiTone) ? dbUser.aiTone : DEFAULT_AI_TONE;
@@ -32,7 +37,7 @@ export default async function SettingsPage() {
     image: dbUser?.image ?? session.user.image,
     aiTone,
     hasLocalPassword: !!dbUser?.password,
-    authProviders: dbUser?.accounts.map(account => account.provider) ?? []
+    authProviders: dbUser?.accounts.map((account) => account.provider) ?? [],
   };
 
   return (
@@ -44,12 +49,14 @@ export default async function SettingsPage() {
           <span className="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-linear-to-b from-purple-500/80 via-purple-400/40 to-slate-200" />
 
           <h1 className="text-4xl font-black tracking-tighter uppercase bg-linear-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent">
-            {t('title')}
+            {t("title")}
           </h1>
 
           <p className="flex items-center gap-2 text-slate-500 mt-2 text-sm font-bold uppercase tracking-wide leading-relaxed">
             <span className="h-1.5 w-1.5 rounded-full bg-purple-500/80 shrink-0" />
-            <span>Update your account security and application preferences.</span>
+            <span>
+              Update your account security and application preferences.
+            </span>
           </p>
         </div>
       </header>

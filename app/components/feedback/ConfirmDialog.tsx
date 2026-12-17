@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useEffect, useId, useRef, useState } from "react";
 import { lockBodyScroll } from "@/lib/scroll-lock";
 
 const FOCUSABLE_SELECTOR =
@@ -65,7 +65,9 @@ export function ConfirmDialog({
     }
 
     const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const releaseScrollLock = lockBodyScroll();
     cancelButtonRef.current?.focus();
     const dialog = dialogRef.current;
@@ -105,7 +107,8 @@ export function ConfirmDialog({
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       const active = document.activeElement;
-      const insideDialog = active instanceof Node && entry.element.contains(active);
+      const insideDialog =
+        active instanceof Node && entry.element.contains(active);
 
       if (event.shiftKey && (active === first || !insideDialog)) {
         event.preventDefault();
@@ -119,7 +122,9 @@ export function ConfirmDialog({
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      const stackIndex = openDialogs.findIndex((openDialog) => openDialog.id === entry.id);
+      const stackIndex = openDialogs.findIndex(
+        (openDialog) => openDialog.id === entry.id,
+      );
       const wasTopmost = stackIndex === openDialogs.length - 1;
       if (stackIndex !== -1) openDialogs.splice(stackIndex, 1);
 
@@ -132,7 +137,10 @@ export function ConfirmDialog({
       if (!wasTopmost) return;
 
       const target = entry.previouslyFocused;
-      if (target?.isConnected && (!nextTop || nextTop.element.contains(target))) {
+      if (
+        target?.isConnected &&
+        (!nextTop || nextTop.element.contains(target))
+      ) {
         target.focus();
       } else if (nextTop) {
         nextTop.initialFocus.focus();
@@ -187,10 +195,16 @@ export function ConfirmDialog({
         tabIndex={-1}
         className="relative my-auto w-full max-w-md min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6"
       >
-        <h2 id={titleId} className="break-words text-lg font-bold text-slate-900 sm:text-xl">
+        <h2
+          id={titleId}
+          className="break-words text-lg font-bold text-slate-900 sm:text-xl"
+        >
           {title}
         </h2>
-        <p id={descriptionId} className="mt-2 break-words text-sm leading-6 text-slate-600">
+        <p
+          id={descriptionId}
+          className="mt-2 break-words text-sm leading-6 text-slate-600"
+        >
           {description}
         </p>
         {error && (
@@ -218,7 +232,7 @@ export function ConfirmDialog({
                 : "bg-purple-700 hover:bg-purple-800"
             }`}
           >
-            {pending ? t("confirming") : confirmLabel ?? t("confirm")}
+            {pending ? t("confirming") : (confirmLabel ?? t("confirm"))}
           </button>
         </div>
       </div>

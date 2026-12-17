@@ -1,10 +1,10 @@
-"use client"
-import ExportData from './ExportData'
-import dynamic from 'next/dynamic';
-import { useTranslations } from 'next-intl';
-import NotificationBtn from '../../listings/components/Header/NotificationBtn';
+"use client";
+import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
+import NotificationBtn from "../../listings/components/Header/NotificationBtn";
+import ExportData from "./ExportData";
 
-const ShareLink = dynamic(() => import('../ShareLink'), {
+const ShareLink = dynamic(() => import("../ShareLink"), {
   ssr: false,
   loading: () => (
     <div
@@ -14,7 +14,7 @@ const ShareLink = dynamic(() => import('../ShareLink'), {
       <span className="h-4 w-4 rounded-md bg-purple-500/15 shrink-0 animate-pulse" />
       <span className="h-2.5 flex-1 rounded-full bg-slate-200/80 animate-pulse" />
     </div>
-  )
+  ),
 });
 
 interface HeaderProps {
@@ -22,7 +22,7 @@ interface HeaderProps {
 }
 
 export default function Header({ agentId }: HeaderProps) {
-  const t = useTranslations('Dashboard');
+  const t = useTranslations("Dashboard");
 
   return (
     <header className="relative w-full pb-8 mb-8 border-b border-slate-200/70 flex flex-col gap-6">
@@ -33,11 +33,11 @@ export default function Header({ agentId }: HeaderProps) {
           <span className="absolute left-0 top-1 bottom-1 w-1 rounded-full bg-linear-to-b from-purple-500/80 via-purple-400/40 to-slate-200" />
 
           <h2 className="text-3xl md:text-4xl font-black tracking-tighter uppercase bg-linear-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent">
-            {t('welcome')}
+            {t("welcome")}
           </h2>
 
           <p className="text-slate-500 text-sm md:text-base max-w-lg font-medium leading-relaxed">
-            {t('tagline')}
+            {t("tagline")}
           </p>
         </div>
 
@@ -56,5 +56,5 @@ export default function Header({ agentId }: HeaderProps) {
         </div>
       </div>
     </header>
-  )
+  );
 }

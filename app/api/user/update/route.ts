@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import db from "@/lib/db";
-import { requireAuth, handleApiError } from "@/lib/auth-helpers";
-import { logger } from "@/lib/logger";
 import { AI_TONES } from "@/lib/ai-tone";
+import { handleApiError, requireAuth } from "@/lib/auth-helpers";
+import db from "@/lib/db";
+import { logger } from "@/lib/logger";
 
 const updateUserSchema = z
   .object({
@@ -40,7 +40,7 @@ export async function PATCH(req: Request) {
     if (!parsed.success) {
       return NextResponse.json(
         { error: parsed.error.issues[0]?.message ?? "Invalid input" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -56,13 +56,12 @@ export async function PATCH(req: Request) {
         email: true,
         phone: true,
         image: true,
-        aiTone: true
-      }
+        aiTone: true,
+      },
     });
 
     logger.info(`User profile updated for ${user.id}`);
     return NextResponse.json(updatedUser, { status: 200 });
-
   } catch (error) {
     return handleApiError(error);
   }

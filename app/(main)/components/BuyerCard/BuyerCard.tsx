@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import { useTranslations } from "next-intl";
+import type React from "react";
+import { useRef, useState } from "react";
 import {
+  IoBusinessOutline,
   IoCallOutline,
   IoLocationOutline,
   IoPricetagOutline,
-  IoBusinessOutline,
 } from "react-icons/io5";
-import { Buyer } from "@/types/buyer";
-import { useTranslations } from 'next-intl';
-import { ConfirmDialog } from '@/app/components/feedback/ConfirmDialog';
-import { useToast } from '@/app/components/feedback/ToastProvider';
+import { ConfirmDialog } from "@/app/components/feedback/ConfirmDialog";
+import { useToast } from "@/app/components/feedback/ToastProvider";
+import type { Buyer } from "@/types/buyer";
 
 interface BuyerCardProps {
   buyer: Buyer;
@@ -18,12 +19,16 @@ interface BuyerCardProps {
   onDelete?: (id: string) => void;
 }
 
-export const BuyerCard: React.FC<BuyerCardProps> = ({ buyer, onViewDetails, onDelete }) => {
+export const BuyerCard: React.FC<BuyerCardProps> = ({
+  buyer,
+  onViewDetails,
+  onDelete,
+}) => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const deleteInFlightRef = useRef(false);
-  const t = useTranslations('Buyers');
-  const common = useTranslations('Common');
+  const t = useTranslations("Buyers");
+  const common = useTranslations("Common");
   const toast = useToast();
 
   const handleDelete = (e: React.MouseEvent) => {
@@ -69,17 +74,19 @@ export const BuyerCard: React.FC<BuyerCardProps> = ({ buyer, onViewDetails, onDe
   return (
     <>
       <div
-        className={`glass-card flex flex-col justify-between p-4 sm:p-6 rounded-2xl border border-slate-200/80 hover:border-purple-200/90 hover:-translate-y-0.5 transition-all duration-300 ease-out relative overflow-hidden group cursor-default bg-linear-to-b from-white to-slate-50/40 shadow-xs hover:shadow-md ${isDeleting ? "opacity-50 grayscale pointer-events-none" : ""
-          }`}
+        className={`glass-card flex flex-col justify-between p-4 sm:p-6 rounded-2xl border border-slate-200/80 hover:border-purple-200/90 hover:-translate-y-0.5 transition-all duration-300 ease-out relative overflow-hidden group cursor-default bg-linear-to-b from-white to-slate-50/40 shadow-xs hover:shadow-md ${
+          isDeleting ? "opacity-50 grayscale pointer-events-none" : ""
+        }`}
       >
         {/* Category Badge */}
         <div
-          className={`absolute top-3 right-3 sm:top-4 sm:right-4 text-[10px] font-black px-2.5 py-1.5 rounded-xl uppercase tracking-widest shadow-2xs ${isSale
+          className={`absolute top-3 right-3 sm:top-4 sm:right-4 text-[10px] font-black px-2.5 py-1.5 rounded-xl uppercase tracking-widest shadow-2xs ${
+            isSale
               ? "bg-emerald-50/90 text-emerald-700 border border-emerald-200/70 ring-1 ring-emerald-200/40"
               : "bg-purple-50/90 text-purple-700 border border-purple-200/70 ring-1 ring-purple-200/40"
-            }`}
+          }`}
         >
-          {isSale ? t('for_sale') : t('for_rent')}
+          {isSale ? t("for_sale") : t("for_rent")}
         </div>
 
         <div className="mb-3 sm:mb-4 pr-20 min-w-0">
@@ -89,21 +96,36 @@ export const BuyerCard: React.FC<BuyerCardProps> = ({ buyer, onViewDetails, onDe
 
           <div className="flex items-start min-w-0 text-purple-600 font-black text-xs uppercase tracking-wider">
             <IoCallOutline className="mr-1.5 mt-px shrink-0" size={16} />
-            <span className="min-w-0 wrap-anywhere tabular-nums">{buyer.phone}</span>
+            <span className="min-w-0 wrap-anywhere tabular-nums">
+              {buyer.phone}
+            </span>
           </div>
         </div>
 
         <div className="space-y-2.5 sm:space-y-3.5 text-sm text-slate-500 border-t border-slate-200/70 pt-3 sm:pt-5">
           <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
-            <IoLocationOutline className="text-purple-500/80 shrink-0 mt-px h-4 w-4 sm:h-[18px] sm:w-[18px]" size={18} />
-            <span className="min-w-0 font-medium text-slate-600 wrap-anywhere">{buyer.location}</span>
+            <IoLocationOutline
+              className="text-purple-500/80 shrink-0 mt-px h-4 w-4 sm:h-[18px] sm:w-[18px]"
+              size={18}
+            />
+            <span className="min-w-0 font-medium text-slate-600 wrap-anywhere">
+              {buyer.location}
+            </span>
           </div>
           <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
-            <IoBusinessOutline className="text-slate-400 shrink-0 mt-px h-4 w-4 sm:h-[18px] sm:w-[18px]" size={18} />
-            <span className="min-w-0 font-medium text-slate-600 wrap-anywhere">{buyer.propertyType}</span>
+            <IoBusinessOutline
+              className="text-slate-400 shrink-0 mt-px h-4 w-4 sm:h-[18px] sm:w-[18px]"
+              size={18}
+            />
+            <span className="min-w-0 font-medium text-slate-600 wrap-anywhere">
+              {buyer.propertyType}
+            </span>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <IoPricetagOutline className="text-slate-400 shrink-0 h-4 w-4 sm:h-[18px] sm:w-[18px]" size={18} />
+            <IoPricetagOutline
+              className="text-slate-400 shrink-0 h-4 w-4 sm:h-[18px] sm:w-[18px]"
+              size={18}
+            />
             <span className="font-black text-slate-900 text-base tracking-tighter tabular-nums wrap-anywhere">
               ${buyer.budget.toLocaleString()}
             </span>
@@ -123,7 +145,7 @@ export const BuyerCard: React.FC<BuyerCardProps> = ({ buyer, onViewDetails, onDe
             onClick={() => onViewDetails(buyer)}
             className="flex-[2] min-w-0 min-h-11 cursor-pointer px-2 py-3 sm:py-4 bg-linear-to-b from-purple-600 to-purple-700 text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] hover:from-purple-500 hover:to-purple-600 active:scale-[0.98] transition-all duration-200 shadow-xs hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {t('view_details') || 'View Details'}
+            {t("view_details") || "View Details"}
           </button>
           <button
             type="button"
@@ -131,14 +153,14 @@ export const BuyerCard: React.FC<BuyerCardProps> = ({ buyer, onViewDetails, onDe
             disabled={isDeleting}
             className="flex-1 min-w-0 min-h-11 cursor-pointer px-2 py-3 sm:py-4 bg-linear-to-b from-white to-slate-50/60 text-slate-500 rounded-xl text-[10px] font-black uppercase tracking-widest hover:from-rose-50/70 hover:to-rose-50/40 hover:text-rose-600 hover:border-rose-200/80 active:scale-[0.98] transition-all duration-200 border border-slate-200/80 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 focus-visible:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {isDeleting ? common('saving') : (t('delete') || 'Delete')}
+            {isDeleting ? common("saving") : t("delete") || "Delete"}
           </button>
         </div>
       </div>
 
       <ConfirmDialog
         isOpen={isDeleteDialogOpen}
-        title={common('confirm_delete')}
+        title={common("confirm_delete")}
         description={`${buyer.name}, ${buyer.location}`}
         variant="destructive"
         onConfirm={confirmDelete}

@@ -1,8 +1,8 @@
-"use client"
-import React, { useState, useEffect } from 'react'
-import { BuyerList } from '../BuyerList/BuyerList'
-import { BuyerModal } from '../BuyerModal/BuyerModal'
-import { Buyer } from '@/types/buyer';
+"use client";
+import React, { useEffect, useState } from "react";
+import type { Buyer } from "@/types/buyer";
+import { BuyerList } from "../BuyerList/BuyerList";
+import { BuyerModal } from "../BuyerModal/BuyerModal";
 
 export default function BuyerInfo() {
   const [buyers, setBuyers] = useState<Buyer[]>([]);
@@ -13,7 +13,7 @@ export default function BuyerInfo() {
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
-        const res = await fetch('/api/buyers');
+        const res = await fetch("/api/buyers");
         const data = await res.json();
         setBuyers(data as Buyer[]);
       } catch (error) {
@@ -64,5 +64,5 @@ export default function BuyerInfo() {
         onClose={handleCloseModal}
       />
     </section>
-  )
+  );
 }

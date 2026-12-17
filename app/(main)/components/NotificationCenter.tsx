@@ -1,17 +1,21 @@
-"use client"
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+"use client";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { IoClose } from "react-icons/io5";
-import NotificationSidebar from '../listings/components/notification/notification';
-import { AppNotification, useNotificationStore } from '@/store/useNotificationStore';
-import NotificationMessage from '../listings/components/notification/NotificationMessage';
+import {
+  type AppNotification,
+  useNotificationStore,
+} from "@/store/useNotificationStore";
+import NotificationMessage from "../listings/components/notification/NotificationMessage";
+import NotificationSidebar from "../listings/components/notification/notification";
 
 const POLL_INTERVAL_MS = 15000;
 const TOAST_DURATION_MS = 6000;
 const MAX_TOASTS = 3;
 
-interface NotificationToast extends Pick<AppNotification, 'id' | 'message' | 'type' | 'presentation'> {
+interface NotificationToast
+  extends Pick<AppNotification, "id" | "message" | "type" | "presentation"> {
   buyerId: string | null;
 }
 
@@ -20,8 +24,16 @@ interface NotificationToastItemProps extends NotificationToast {
   onDismiss: (id: string) => void;
 }
 
-function NotificationToastItem({ id, message, type, presentation, buyerId, onOpen, onDismiss }: NotificationToastItemProps) {
-  const t = useTranslations('Notifications');
+function NotificationToastItem({
+  id,
+  message,
+  type,
+  presentation,
+  buyerId,
+  onOpen,
+  onDismiss,
+}: NotificationToastItemProps) {
+  const t = useTranslations("Notifications");
 
   useEffect(() => {
     const timer = setTimeout(() => onDismiss(id), TOAST_DURATION_MS);
@@ -30,7 +42,9 @@ function NotificationToastItem({ id, message, type, presentation, buyerId, onOpe
 
   const content = (
     <>
-      <span className="block text-[11px] font-semibold uppercase tracking-wide text-purple-700">{t('new_notification')}</span>
+      <span className="block text-[11px] font-semibold uppercase tracking-wide text-purple-700">
+        {t("new_notification")}
+      </span>
       <span className="mt-0.5 block wrap-break-word text-sm leading-5 text-slate-900">
         <NotificationMessage notification={{ message, type, presentation }} />
       </span>
@@ -56,7 +70,7 @@ function NotificationToastItem({ id, message, type, presentation, buyerId, onOpe
       <button
         type="button"
         onClick={() => onDismiss(id)}
-        aria-label={t('dismiss_notification')}
+        aria-label={t("dismiss_notification")}
         className="shrink-0 cursor-pointer rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1"
       >
         <IoClose size={16} aria-hidden="true" />
@@ -68,9 +82,13 @@ function NotificationToastItem({ id, message, type, presentation, buyerId, onOpe
 export default function NotificationCenter() {
   const router = useRouter();
   const notifications = useNotificationStore((state) => state.notifications);
-  const setNotifications = useNotificationStore((state) => state.setNotifications);
+  const setNotifications = useNotificationStore(
+    (state) => state.setNotifications,
+  );
   const isOpen = useNotificationStore((state) => state.isOpen);
-  const closeNotifications = useNotificationStore((state) => state.closeNotifications);
+  const closeNotifications = useNotificationStore(
+    (state) => state.closeNotifications,
+  );
 
   const [toasts, setToasts] = useState<NotificationToast[]>([]);
   const [pendingDoneIds, setPendingDoneIds] = useState<Set<string>>(new Set());
@@ -98,7 +116,10 @@ export default function NotificationCenter() {
       const isStale = () => !active || current.signal.aborted;
 
       try {
-        const res = await fetch('/api/notifications', { signal: current.signal, cache: 'no-store' });
+        const res = await fetch("/api/notifications", {
+          signal: current.signal,
+          cache: "no-store",
+        });
         if (!res.ok) return;
 
         const data = (await res.json()) as AppNotification[];
@@ -109,8 +130,9 @@ export default function NotificationCenter() {
         setNotifications(
           data.map((n) => ({
             ...n,
-            isDone: Boolean(n.isDone) || prev.some((p) => p.id === n.id && p.isDone),
-          }))
+            isDone:
+              Boolean(n.isDone) || prev.some((p) => p.id === n.id && p.isDone),
+          })),
         );
 
         if (seenIdsRef.current === null) {
@@ -133,7 +155,7 @@ export default function NotificationCenter() {
               buyerId: n.buyerId ?? null,
             })),
             ...currentToasts,
-          ].slice(0, MAX_TOASTS)
+          ].slice(0, MAX_TOASTS),
         );
       } catch (err) {
         if (isStale()) return;
@@ -171,8 +193,8 @@ export default function NotificationCenter() {
 
     try {
       const res = await fetch(`/api/notifications/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isDone: true }),
       });
 
@@ -182,9 +204,9 @@ export default function NotificationCenter() {
 
       // Only isDone changes locally; isRead and all other fields are preserved.
       setNotifications(
-        useNotificationStore.getState().notifications.map((n) =>
-          n.id === id ? { ...n, isDone: true } : n
-        )
+        useNotificationStore
+          .getState()
+          .notifications.map((n) => (n.id === id ? { ...n, isDone: true } : n)),
       );
     } catch (err) {
       console.error("PATCH_DONE_ERROR:", err);
@@ -223,5 +245,5 @@ export default function NotificationCenter() {
         onOpenBuyer={openBuyer}
       />
     </>
-  )
+  );
 }

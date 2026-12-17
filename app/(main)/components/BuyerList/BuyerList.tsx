@@ -1,6 +1,6 @@
-import React from 'react';
-import { BuyerCard } from "../BuyerCard/BuyerCard"
-import { Buyer } from '@/types/buyer';
+import type React from "react";
+import type { Buyer } from "@/types/buyer";
+import { BuyerCard } from "../BuyerCard/BuyerCard";
 
 interface BuyerListProps {
   buyers: Buyer[];
@@ -8,18 +8,26 @@ interface BuyerListProps {
   onDelete: (id: string) => void;
 }
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
-export const BuyerList: React.FC<BuyerListProps> = ({ buyers, onViewDetails, onDelete }) => {
-  const common = useTranslations('Common');
-  const t = useTranslations('Buyers');
+export const BuyerList: React.FC<BuyerListProps> = ({
+  buyers,
+  onViewDetails,
+  onDelete,
+}) => {
+  const common = useTranslations("Common");
+  const t = useTranslations("Buyers");
 
   if (buyers.length === 0) {
     return (
       <div className="glass-card px-6 py-12 sm:py-24 text-center w-full border-dashed border-slate-200 bg-white/90 shadow-2xl shadow-slate-200/50">
         <div className="max-w-xs mx-auto">
-          <p className="text-slate-900 font-black tracking-tighter uppercase text-lg">{t('empty_title')}</p>
-          <p className="text-slate-500 text-sm mt-2 font-medium tracking-tight">{t('empty_description')}</p>
+          <p className="text-slate-900 font-black tracking-tighter uppercase text-lg">
+            {t("empty_title")}
+          </p>
+          <p className="text-slate-500 text-sm mt-2 font-medium tracking-tight">
+            {t("empty_description")}
+          </p>
         </div>
       </div>
     );

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from "react";
 
 interface BuyerListSkeletonProps {
   label: string;
@@ -6,7 +6,10 @@ interface BuyerListSkeletonProps {
 }
 
 // Mirrors BuyerCard's structure and BuyerList's grid so the layout does not shift when data arrives.
-export const BuyerListSkeleton: React.FC<BuyerListSkeletonProps> = ({ label, count = 3 }) => {
+export const BuyerListSkeleton: React.FC<BuyerListSkeletonProps> = ({
+  label,
+  count = 3,
+}) => {
   return (
     <div
       role="status"

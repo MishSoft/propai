@@ -1,7 +1,7 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
-import { isAuthTimeValid, SESSION_EXPIRED_ERROR } from "@/lib/session-policy";
 import { getRouteAccess } from "@/lib/proxy-policy";
+import { isAuthTimeValid, SESSION_EXPIRED_ERROR } from "@/lib/session-policy";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

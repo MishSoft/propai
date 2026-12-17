@@ -1,10 +1,10 @@
-import React from 'react'
-import NotificationBtn from './NotificationBtn'
-import AddListing from '../AddListing/AddListing'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from "next-intl";
+import React from "react";
+import AddListing from "../AddListing/AddListing";
+import NotificationBtn from "./NotificationBtn";
 
 export default function Header() {
-  const t = useTranslations('Listings')
+  const t = useTranslations("Listings");
 
   return (
     <header className="relative flex items-center justify-between w-full bg-transparent">
@@ -13,11 +13,11 @@ export default function Header() {
         <span className="absolute left-0 top-0.5 bottom-0.5 w-1 rounded-full bg-linear-to-b from-purple-500/80 via-purple-400/40 to-slate-200" />
 
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight bg-linear-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent">
-          {t('page_title')}
+          {t("page_title")}
         </h2>
 
         <p className="text-sm md:text-base text-slate-500 font-medium leading-relaxed">
-          {t('page_subtitle')}
+          {t("page_subtitle")}
         </p>
       </div>
 
@@ -28,5 +28,5 @@ export default function Header() {
         </div>
       </div>
     </header>
-  )
+  );
 }

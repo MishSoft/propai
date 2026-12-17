@@ -1,13 +1,12 @@
-"use client"
-import React, { useState } from 'react'
-import { IoSearchOutline } from "react-icons/io5";
-import { IoCloseCircleOutline } from "react-icons/io5";
+"use client";
 
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
+import React, { useState } from "react";
+import { IoCloseCircleOutline, IoSearchOutline } from "react-icons/io5";
 
 export default function Search() {
-  const [query, setQuery] = useState('');
-  const t = useTranslations('Listings');
+  const [query, setQuery] = useState("");
+  const t = useTranslations("Listings");
 
   return (
     <section className="w-full max-w-md">
@@ -20,13 +19,13 @@ export default function Search() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('search_placeholder') || 'Search listings...'}
+          placeholder={t("search_placeholder") || "Search listings..."}
           className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-2xl outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-600/10 transition-all text-sm font-black text-slate-900 placeholder:text-slate-400 placeholder:font-bold shadow-xl shadow-slate-200/50"
         />
 
         {query && (
           <button
-            onClick={() => setQuery('')}
+            onClick={() => setQuery("")}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
           >
             <IoCloseCircleOutline size={20} />
@@ -42,5 +41,5 @@ export default function Search() {
         )}
       </div>
     </section>
-  )
+  );
 }

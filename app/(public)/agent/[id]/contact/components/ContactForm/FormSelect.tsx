@@ -1,5 +1,5 @@
-import { useId } from "react";
 import * as Select from "@radix-ui/react-select";
+import { useId } from "react";
 
 interface Props {
   label: string;
@@ -10,7 +10,14 @@ interface Props {
   disabled?: boolean;
 }
 
-export const FormSelect = ({ label, name, options, value, onChange, disabled = false }: Props) => {
+export const FormSelect = ({
+  label,
+  name,
+  options,
+  value,
+  onChange,
+  disabled = false,
+}: Props) => {
   const labelId = useId();
 
   return (
@@ -34,8 +41,18 @@ export const FormSelect = ({ label, name, options, value, onChange, disabled = f
             aria-hidden="true"
             className="shrink-0 text-gray-400 transition-transform duration-200 group-data-[state=open]/trigger:rotate-180"
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 9-7 7-7-7" />
+            <svg
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="m19 9-7 7-7-7"
+              />
             </svg>
           </Select.Icon>
         </Select.Trigger>
@@ -52,8 +69,18 @@ export const FormSelect = ({ label, name, options, value, onChange, disabled = f
               aria-hidden="true"
               className="flex h-7 shrink-0 items-center justify-center text-blue-600"
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m5 15 7-7 7 7" />
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="m5 15 7-7 7 7"
+                />
               </svg>
             </Select.ScrollUpButton>
             <Select.Viewport className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1 touch-pan-y">
@@ -66,8 +93,19 @@ export const FormSelect = ({ label, name, options, value, onChange, disabled = f
                 >
                   <Select.ItemText>{option.label}</Select.ItemText>
                   <Select.ItemIndicator className="absolute right-3 inline-flex items-center text-blue-700">
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m5 12 4 4L19 6" />
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="m5 12 4 4L19 6"
+                      />
                     </svg>
                   </Select.ItemIndicator>
                 </Select.Item>
@@ -77,8 +115,18 @@ export const FormSelect = ({ label, name, options, value, onChange, disabled = f
               aria-hidden="true"
               className="flex h-7 shrink-0 items-center justify-center text-blue-600"
             >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 9-7 7-7-7" />
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="m19 9-7 7-7-7"
+                />
               </svg>
             </Select.ScrollDownButton>
           </Select.Content>

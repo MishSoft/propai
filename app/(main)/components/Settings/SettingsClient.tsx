@@ -1,14 +1,13 @@
-"use client"
-import React, { useState } from 'react'
-import { SettingsTab, UserSettings } from '@/types/settings'
-import { FaUser, FaLock, FaRobot, FaCreditCard, FaGlobe } from 'react-icons/fa'
-import { useTranslations } from 'next-intl'
-import LocaleSwitcher from '../../settings/LocaleSwitcher'
-
-import ProfileSection from './ProfileSection'
-import SecuritySection from './SecuritySection'
-import AISettings from './AISettings'
-import BillingSection from './BillingSection'
+"use client";
+import { useTranslations } from "next-intl";
+import React, { useState } from "react";
+import { FaCreditCard, FaGlobe, FaLock, FaRobot, FaUser } from "react-icons/fa";
+import type { SettingsTab, UserSettings } from "@/types/settings";
+import LocaleSwitcher from "../../settings/LocaleSwitcher";
+import AISettings from "./AISettings";
+import BillingSection from "./BillingSection";
+import ProfileSection from "./ProfileSection";
+import SecuritySection from "./SecuritySection";
 
 interface SettingsClientProps {
   user?: UserSettings;
@@ -16,7 +15,7 @@ interface SettingsClientProps {
 
 export default function SettingsClient({ user }: SettingsClientProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
-  const t = useTranslations('Settings');
+  const t = useTranslations("Settings");
 
   if (!user) {
     return (
@@ -30,11 +29,11 @@ export default function SettingsClient({ user }: SettingsClientProps) {
   }
 
   const menuItems = [
-    { id: "profile", label: t('profile'), icon: <FaUser /> },
-    { id: "general", label: t('language'), icon: <FaGlobe /> },
-    { id: "security", label: t('security'), icon: <FaLock /> },
-    { id: "ai", label: t('ai_preferences'), icon: <FaRobot /> },
-    { id: "billing", label: t('billing'), icon: <FaCreditCard /> },
+    { id: "profile", label: t("profile"), icon: <FaUser /> },
+    { id: "general", label: t("language"), icon: <FaGlobe /> },
+    { id: "security", label: t("security"), icon: <FaLock /> },
+    { id: "ai", label: t("ai_preferences"), icon: <FaRobot /> },
+    { id: "billing", label: t("billing"), icon: <FaCreditCard /> },
   ] as const;
 
   return (
@@ -47,16 +46,18 @@ export default function SettingsClient({ user }: SettingsClientProps) {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`group flex items-center gap-4 px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 ${isActive
+              className={`group flex items-center gap-4 px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/70 focus-visible:ring-offset-1 ${
+                isActive
                   ? "bg-linear-to-b from-purple-600 to-purple-700 text-white shadow-xs active:scale-[0.98]"
                   : "bg-linear-to-b from-white to-slate-50/50 text-slate-600 border border-slate-200/75 shadow-2xs hover:border-purple-200/90 hover:to-purple-50/30 hover:text-slate-900"
-                }`}
+              }`}
             >
               <span
-                className={`text-base transition-colors duration-200 ${isActive
+                className={`text-base transition-colors duration-200 ${
+                  isActive
                     ? "text-white"
                     : "text-slate-400 group-hover:text-purple-600"
-                  }`}
+                }`}
               >
                 {item.icon}
               </span>
@@ -74,15 +75,22 @@ export default function SettingsClient({ user }: SettingsClientProps) {
               <div className="relative flex flex-col gap-1.5 pl-4 mb-8">
                 <span className="absolute left-0 top-0.5 bottom-0.5 w-1 rounded-full bg-linear-to-b from-purple-500/80 via-purple-400/40 to-slate-200" />
                 <h3 className="text-2xl font-black tracking-tighter uppercase bg-linear-to-r from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent">
-                  {t('language')}
+                  {t("language")}
                 </h3>
               </div>
               <LocaleSwitcher />
             </section>
           )}
-          {activeTab === "security" && <SecuritySection authProviders={user.authProviders} hasLocalPassword={user.hasLocalPassword} />}
+          {activeTab === "security" && (
+            <SecuritySection
+              authProviders={user.authProviders}
+              hasLocalPassword={user.hasLocalPassword}
+            />
+          )}
           {activeTab === "ai" && <AISettings initialTone={user.aiTone} />}
-          {activeTab === "billing" && <BillingSection plan={user?.plan ?? "free"} />}
+          {activeTab === "billing" && (
+            <BillingSection plan={user?.plan ?? "free"} />
+          )}
         </div>
       </main>
     </div>

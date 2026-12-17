@@ -1,9 +1,9 @@
-import React from 'react'
+import { useTranslations } from "next-intl";
+import React from "react";
 import { HiOutlineDownload } from "react-icons/hi";
-import { useTranslations } from 'next-intl';
 
 export default function ExportData() {
-  const t = useTranslations('Dashboard');
+  const t = useTranslations("Dashboard");
 
   return (
     <button
@@ -14,7 +14,7 @@ export default function ExportData() {
         size={18}
         className="text-slate-500 transition-transform duration-200 group-hover:text-indigo-600 group-hover:translate-y-0.5"
       />
-      <span>{t('export_data')}</span>
+      <span>{t("export_data")}</span>
     </button>
-  )
+  );
 }

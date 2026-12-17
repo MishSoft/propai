@@ -17,9 +17,7 @@ const positiveBudget = z
 export const descriptionSchema = z
   .string()
   .trim()
-  .max(2000, "Description must not exceed 2,000 characters.")
-
-
+  .max(2000, "Description must not exceed 2,000 characters.");
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -38,4 +36,3 @@ export const contactSchema = z.object({
   location: z.string().trim().max(150).default(""),
   description: descriptionSchema.default(""),
 });
-

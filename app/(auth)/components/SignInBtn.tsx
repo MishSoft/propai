@@ -1,5 +1,5 @@
-import React from 'react'
-import { CgSpinner } from 'react-icons/cg'
+import React from "react";
+import { CgSpinner } from "react-icons/cg";
 
 export default function SignInBtn({ loading }: { loading: boolean }) {
   return (
@@ -9,9 +9,11 @@ export default function SignInBtn({ loading }: { loading: boolean }) {
       className={`
             relative w-full py-3 text-white rounded-xl font-semibold transition-all duration-200
             flex items-center justify-center gap-2
-            ${loading
-          ? "bg-purple-400 cursor-not-allowed"
-          : "bg-purple-600 hover:bg-purple-700 active:scale-[0.98] shadow-md shadow-purple-100"}
+            ${
+              loading
+                ? "bg-purple-400 cursor-not-allowed"
+                : "bg-purple-600 hover:bg-purple-700 active:scale-[0.98] shadow-md shadow-purple-100"
+            }
           `}
     >
       {loading ? (
@@ -19,8 +21,8 @@ export default function SignInBtn({ loading }: { loading: boolean }) {
           <CgSpinner className="animate-spin" size={20} />
         </>
       ) : (
-          "Log In"
+        "Log In"
       )}
     </button>
-  )
+  );
 }
