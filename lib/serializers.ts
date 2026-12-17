@@ -2,6 +2,7 @@ type PrismaAuthor = {
   name: string | null;
   phone: string | null;
   image?: string | null;
+  role?: string | null;
 };
 
 export function serializeListing<
@@ -20,6 +21,8 @@ export function serializeListing<
     author: {
       fullName: l.author.name ?? "",
       phone: l.author.phone ?? "",
+      ...(l.author.image ? { image: l.author.image } : {}),
+      ...(l.author.role ? { role: l.author.role } : {}),
     },
   };
 }

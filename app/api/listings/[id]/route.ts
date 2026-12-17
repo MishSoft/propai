@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { handleApiError, requireAuth } from "@/lib/auth-helpers";
 import db from "@/lib/db";
-import { requireAuth, handleApiError } from "@/lib/auth-helpers";
 import { logger } from "@/lib/logger";
 import { descriptionSchema } from "@/lib/validations/contact.schema";
 
@@ -20,7 +20,9 @@ export async function PATCH(
     if (!isValidDescription.success) {
       return NextResponse.json(
         {
-          message: isValidDescription.error.issues[0]?.message ?? "Invalid description.",
+          message:
+            isValidDescription.error.issues[0]?.message ??
+            "Invalid description.",
         },
         { status: 400 },
       );
@@ -57,7 +59,10 @@ export async function PATCH(
     });
 
     logger.info(`Post ${id} updated successfully by user ${user.id}`);
-    return NextResponse.json(updatedPost, { status: 200 });
+    return NextResponse.json(
+      { ...updatedPost, price: Number(updatedPost.price) },
+      { status: 200 },
+    );
   } catch (error) {
     logger.error(`Failed to update post ${id}: ${error}`);
     return handleApiError(error);
