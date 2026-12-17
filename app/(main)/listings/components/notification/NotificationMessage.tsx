@@ -1,11 +1,18 @@
-"use client"
+"use client";
 
 import { useTranslations } from "next-intl";
 import type { AppNotification } from "@/store/useNotificationStore";
 
-type NotificationMessageData = Pick<AppNotification, "message" | "type" | "presentation">;
+type NotificationMessageData = Pick<
+  AppNotification,
+  "message" | "type" | "presentation"
+>;
 
-export default function NotificationMessage({ notification }: { notification: NotificationMessageData }) {
+export default function NotificationMessage({
+  notification,
+}: {
+  notification: NotificationMessageData;
+}) {
   const t = useTranslations("Notifications");
   const presentation = notification.presentation;
 

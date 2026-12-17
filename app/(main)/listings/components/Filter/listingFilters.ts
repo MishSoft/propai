@@ -1,4 +1,4 @@
-import type { ListingType } from '@/store/useUiStore';
+import type { ListingType } from "@/store/useUiStore";
 
 export interface ListingFilters {
   city: string;
@@ -8,28 +8,31 @@ export interface ListingFilters {
 }
 
 export const EMPTY_LISTING_FILTERS: ListingFilters = {
-  city: '',
-  street: '',
-  minPrice: '',
-  maxPrice: '',
+  city: "",
+  street: "",
+  minPrice: "",
+  maxPrice: "",
 };
 
 export interface ActiveFilterChip {
-  key: 'city' | 'street' | 'price';
-  labelKey: 'filter_city' | 'filter_street' | 'filter_price';
+  key: "city" | "street" | "price";
+  labelKey: "filter_city" | "filter_street" | "filter_price";
   value: string;
   clear: Partial<ListingFilters>;
 }
 
 // Blank or non-numeric bounds are treated as unbounded.
 function parseBound(value: string): number | null {
-  if (value.trim() === '') return null;
+  if (value.trim() === "") return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
 }
 
 export function getPriceBounds(filters: ListingFilters) {
-  return { min: parseBound(filters.minPrice), max: parseBound(filters.maxPrice) };
+  return {
+    min: parseBound(filters.minPrice),
+    max: parseBound(filters.maxPrice),
+  };
 }
 
 export function isPriceRangeInvalid(filters: ListingFilters): boolean {
@@ -38,7 +41,9 @@ export function isPriceRangeInvalid(filters: ListingFilters): boolean {
 }
 
 function uniqueSorted(values: string[]): string[] {
-  return Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  return Array.from(new Set(values.filter(Boolean))).sort((a, b) =>
+    a.localeCompare(b),
+  );
 }
 
 export function getCityOptions(listings: ListingType[]): string[] {
@@ -46,7 +51,10 @@ export function getCityOptions(listings: ListingType[]): string[] {
 }
 
 // Streets are limited to the selected city when one is chosen.
-export function getStreetOptions(listings: ListingType[], city: string): string[] {
+export function getStreetOptions(
+  listings: ListingType[],
+  city: string,
+): string[] {
   return uniqueSorted(
     listings
       .filter((listing) => !city || listing.city === city)
@@ -55,7 +63,10 @@ export function getStreetOptions(listings: ListingType[], city: string): string[
 }
 
 // Inclusive price range; an inverted range matches nothing and is reported by the UI.
-export function filterListings(listings: ListingType[], filters: ListingFilters): ListingType[] {
+export function filterListings(
+  listings: ListingType[],
+  filters: ListingFilters,
+): ListingType[] {
   if (isPriceRangeInvalid(filters)) return [];
 
   const { min, max } = getPriceBounds(filters);
@@ -69,14 +80,26 @@ export function filterListings(listings: ListingType[], filters: ListingFilters)
   });
 }
 
-export function getActiveFilterChips(filters: ListingFilters): ActiveFilterChip[] {
+export function getActiveFilterChips(
+  filters: ListingFilters,
+): ActiveFilterChip[] {
   const chips: ActiveFilterChip[] = [];
 
   if (filters.city) {
-    chips.push({ key: 'city', labelKey: 'filter_city', value: filters.city, clear: { city: '' } });
+    chips.push({
+      key: "city",
+      labelKey: "filter_city",
+      value: filters.city,
+      clear: { city: "" },
+    });
   }
   if (filters.street) {
-    chips.push({ key: 'street', labelKey: 'filter_street', value: filters.street, clear: { street: '' } });
+    chips.push({
+      key: "street",
+      labelKey: "filter_street",
+      value: filters.street,
+      clear: { street: "" },
+    });
   }
 
   const priceParts: string[] = [];
@@ -84,10 +107,10 @@ export function getActiveFilterChips(filters: ListingFilters): ActiveFilterChip[
   if (filters.maxPrice.trim()) priceParts.push(`≤ ${filters.maxPrice.trim()}`);
   if (priceParts.length > 0) {
     chips.push({
-      key: 'price',
-      labelKey: 'filter_price',
-      value: priceParts.join(' '),
-      clear: { minPrice: '', maxPrice: '' },
+      key: "price",
+      labelKey: "filter_price",
+      value: priceParts.join(" "),
+      clear: { minPrice: "", maxPrice: "" },
     });
   }
 

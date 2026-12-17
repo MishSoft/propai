@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { useToast } from "@/app/components/feedback/ToastProvider";
 import { FormInput } from "./FormInputs";
 import { FormSelect } from "./FormSelect";
-import { useToast } from "@/app/components/feedback/ToastProvider";
 
 export default function ContactForm({ agentId }: { agentId: string }) {
   const t = useTranslations("ContactForm");
@@ -29,11 +29,15 @@ export default function ContactForm({ agentId }: { agentId: string }) {
     value: (i + 1).toString(),
   }));
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -68,7 +72,9 @@ export default function ContactForm({ agentId }: { agentId: string }) {
     return (
       <div className="text-center py-10">
         <div className="text-green-500 text-5xl mb-4">✓</div>
-        <h2 className="text-2xl font-bold text-gray-800">{t("success_title")}</h2>
+        <h2 className="text-2xl font-bold text-gray-800">
+          {t("success_title")}
+        </h2>
         <p className="mt-2 text-gray-500">{t("success_message")}</p>
       </div>
     );
@@ -77,38 +83,94 @@ export default function ContactForm({ agentId }: { agentId: string }) {
   return (
     <form onSubmit={handleSubmit} lang={locale} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormInput label={t("name_label")} name="name" required value={formData.name} onChange={handleChange} />
-        <FormInput label={t("phone_label")} name="phone" required value={formData.phone} onChange={handleChange} />
+        <FormInput
+          label={t("name_label")}
+          name="name"
+          required
+          value={formData.name}
+          onChange={handleChange}
+        />
+        <FormInput
+          label={t("phone_label")}
+          name="phone"
+          required
+          value={formData.phone}
+          onChange={handleChange}
+        />
       </div>
 
-      <FormInput label={t("location_label")} name="location" placeholder={t("location_placeholder")} value={formData.location} onChange={handleChange} />
+      <FormInput
+        label={t("location_label")}
+        name="location"
+        placeholder={t("location_placeholder")}
+        value={formData.location}
+        onChange={handleChange}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <FormSelect
-          label={t("category_label")} name="category" value={formData.category}
+          label={t("category_label")}
+          name="category"
+          value={formData.category}
           onChange={(value) => handleSelectChange("category", value)}
-          options={[{ label: t("buy"), value: "Buy" }, { label: t("rent"), value: "Rent" }]}
+          options={[
+            { label: t("buy"), value: "Buy" },
+            { label: t("rent"), value: "Rent" },
+          ]}
         />
         <FormSelect
-          label={t("property_type_label")} name="propertyType" value={formData.propertyType}
+          label={t("property_type_label")}
+          name="propertyType"
+          value={formData.propertyType}
           onChange={(value) => handleSelectChange("propertyType", value)}
-          options={[{ label: t("apartment"), value: "Apartment" }, { label: t("house"), value: "House" }]}
+          options={[
+            { label: t("apartment"), value: "Apartment" },
+            { label: t("house"), value: "House" },
+          ]}
         />
         {/* სართულის არჩევანი */}
         <FormSelect
-          label={t("floor_label")} name="floor" value={formData.floor}
+          label={t("floor_label")}
+          name="floor"
+          value={formData.floor}
           onChange={(value) => handleSelectChange("floor", value)}
           options={floorOptions}
         />
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        <FormInput label={t("min_rooms_label")} name="minRooms" type="number" value={formData.minRooms} onChange={handleChange} />
-        <FormInput label={t("min_baths_label")} name="minBaths" type="number" value={formData.minBaths} onChange={handleChange} />
-        <FormInput label={t("budget_label")} name="budget" type="number" value={formData.budget} onChange={handleChange} required />
+        <FormInput
+          label={t("min_rooms_label")}
+          name="minRooms"
+          type="number"
+          value={formData.minRooms}
+          onChange={handleChange}
+        />
+        <FormInput
+          label={t("min_baths_label")}
+          name="minBaths"
+          type="number"
+          value={formData.minBaths}
+          onChange={handleChange}
+        />
+        <FormInput
+          label={t("budget_label")}
+          name="budget"
+          type="number"
+          value={formData.budget}
+          onChange={handleChange}
+          required
+        />
       </div>
 
-      <FormInput label={t("description_label")} name="description" type="textarea" placeholder={t("description_placeholder")} value={formData.description} onChange={handleChange} />
+      <FormInput
+        label={t("description_label")}
+        name="description"
+        type="textarea"
+        placeholder={t("description_placeholder")}
+        value={formData.description}
+        onChange={handleChange}
+      />
 
       <button
         type="submit"

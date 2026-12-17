@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { handleApiError, requireAuth } from "@/lib/auth-helpers";
 import db from "@/lib/db";
-import { requireAuth, handleApiError } from "@/lib/auth-helpers";
 import { logger } from "@/lib/logger";
 
 export async function PATCH(

@@ -1,8 +1,8 @@
-import React from 'react'
+import { useLocale, useTranslations } from "next-intl";
+import React from "react";
 import { IoCheckmarkCircle, IoMailUnreadOutline } from "react-icons/io5";
-import { useLocale, useTranslations } from 'next-intl';
-import type { AppNotification } from '@/store/useNotificationStore';
-import NotificationMessage from './NotificationMessage';
+import type { AppNotification } from "@/store/useNotificationStore";
+import NotificationMessage from "./NotificationMessage";
 
 interface NotificationItemProps {
   notification: AppNotification;
@@ -11,9 +11,14 @@ interface NotificationItemProps {
   onOpenBuyer: (buyerId: string) => void;
 }
 
-export default function NotificationItem({ notification, onMarkDone, isDonePending, onOpenBuyer }: NotificationItemProps) {
+export default function NotificationItem({
+  notification,
+  onMarkDone,
+  isDonePending,
+  onOpenBuyer,
+}: NotificationItemProps) {
   const locale = useLocale();
-  const t = useTranslations('Notifications');
+  const t = useTranslations("Notifications");
   const handleClick = () => {
     if (notification.buyerId) {
       onOpenBuyer(notification.buyerId);
@@ -28,17 +33,17 @@ export default function NotificationItem({ notification, onMarkDone, isDonePendi
       onClick={handleClick}
       className={`group flex items-start gap-3 w-full px-3 sm:px-4 py-3.5 border-b border-slate-100 border-l-[3px] cursor-pointer transition-colors hover:bg-slate-50 focus-within:bg-slate-50 ${
         isDone
-          ? 'bg-emerald-50/50 border-l-emerald-500 hover:bg-emerald-50'
-          : 'bg-white border-l-purple-500'
+          ? "bg-emerald-50/50 border-l-emerald-500 hover:bg-emerald-50"
+          : "bg-white border-l-purple-500"
       }`}
     >
       <div
         className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
           isDone
-            ? 'bg-emerald-100 text-emerald-600'
-            : 'bg-purple-100 text-purple-700'
+            ? "bg-emerald-100 text-emerald-600"
+            : "bg-purple-100 text-purple-700"
         }`}
-        aria-hidden='true'
+        aria-hidden="true"
       >
         {isDone ? (
           <IoCheckmarkCircle size={18} />
@@ -47,25 +52,23 @@ export default function NotificationItem({ notification, onMarkDone, isDonePendi
         )}
       </div>
 
-      <div className='min-w-0 flex-1'>
-        <div className='flex flex-wrap items-center gap-1.5'>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span
             className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white ${
-              isDone ? 'bg-emerald-600' : 'bg-purple-600'
+              isDone ? "bg-emerald-600" : "bg-purple-600"
             }`}
           >
-            {isDone ? t('done') : t('pending')}
+            {isDone ? t("done") : t("pending")}
           </span>
-          <span className='text-[11px] text-slate-500'>
+          <span className="text-[11px] text-slate-500">
             {new Date(notification.createdAt).toLocaleDateString(locale)}
           </span>
         </div>
 
         <p
           className={`mt-1 break-words text-sm leading-5 ${
-            isDone
-              ? 'text-slate-500'
-              : 'font-semibold text-slate-900'
+            isDone ? "text-slate-500" : "font-semibold text-slate-900"
           }`}
         >
           <NotificationMessage notification={notification} />
@@ -74,23 +77,23 @@ export default function NotificationItem({ notification, onMarkDone, isDonePendi
         {/* stopPropagation keeps these controls from triggering the row's BuyerModal navigation */}
         {!isDone && (
           <div
-            className='mt-2.5 flex flex-wrap items-center gap-2'
+            className="mt-2.5 flex flex-wrap items-center gap-2"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              type='button'
+              type="button"
               disabled={isDonePending}
               onClick={(e) => {
                 e.stopPropagation();
                 onMarkDone(notification.id);
               }}
-              className='inline-flex cursor-pointer items-center rounded-md border border-emerald-200 bg-white px-2 py-1 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+              className="inline-flex cursor-pointer items-center rounded-md border border-emerald-200 bg-white px-2 py-1 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isDonePending ? t('saving') : t('mark_as_done')}
+              {isDonePending ? t("saving") : t("mark_as_done")}
             </button>
           </div>
         )}
       </div>
     </div>
-  )
+  );
 }

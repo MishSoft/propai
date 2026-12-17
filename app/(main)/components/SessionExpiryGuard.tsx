@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
+import { useEffect, useRef } from "react";
 import { SESSION_EXPIRED_ERROR } from "@/lib/session-policy";
 
 // Signs the user out at the absolute 24-hour deadline, without polling or extending the session.

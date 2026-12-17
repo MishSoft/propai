@@ -1,5 +1,5 @@
-import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
 import { Pool } from "pg";
 import { validateEnv } from "./env-check";
 
@@ -21,7 +21,7 @@ export const db =
   globalForPrisma.prisma ??
   new PrismaClient({
     adapter,
-    log: ['error', "warn"],
+    log: ["error", "warn"],
   });
 
 // 4. Development რეჟიმში ვინახავთ ინსტანსს გლობალურად

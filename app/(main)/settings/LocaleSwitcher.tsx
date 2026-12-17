@@ -1,14 +1,14 @@
 "use client";
 
-import { useLocale } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { useTransition } from 'react';
-import * as Select from '@radix-ui/react-select';
+import * as Select from "@radix-ui/react-select";
+import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
+import { useTransition } from "react";
 
 const LOCALES = [
-  { value: 'ka', label: 'ქართული (KA)' },
-  { value: 'en', label: 'English (EN)' },
-  { value: 'ru', label: 'Русский (RU)' },
+  { value: "ka", label: "ქართული (KA)" },
+  { value: "en", label: "English (EN)" },
+  { value: "ru", label: "Русский (RU)" },
 ] as const;
 
 export default function LocaleSwitcher() {
@@ -51,8 +51,18 @@ export default function LocaleSwitcher() {
               aria-hidden="true"
               className="shrink-0 text-slate-400 transition-all duration-200 group-hover/trigger:text-purple-600 group-data-[state=open]/trigger:rotate-180 group-data-[state=open]/trigger:text-purple-600"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7" />
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="3"
+                  d="M19 9l-7 7-7-7"
+                />
               </svg>
             </Select.Icon>
           </Select.Trigger>
@@ -74,8 +84,19 @@ export default function LocaleSwitcher() {
                   >
                     <Select.ItemText>{item.label}</Select.ItemText>
                     <Select.ItemIndicator className="absolute right-3 inline-flex items-center text-purple-600">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="m5 12 4 4L19 6" />
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2.5"
+                          d="m5 12 4 4L19 6"
+                        />
                       </svg>
                     </Select.ItemIndicator>
                   </Select.Item>

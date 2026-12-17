@@ -5,12 +5,24 @@ interface Props {
   placeholder?: string;
   required?: boolean;
   value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
 }
 
-export const FormInput = ({ label, name, type = "text", placeholder, required, value, onChange }: Props) => (
+export const FormInput = ({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  required,
+  value,
+  onChange,
+}: Props) => (
   <div className="flex flex-col gap-1.5 w-full">
-    <label htmlFor={name} className="text-sm font-medium text-gray-700">{label}</label>
+    <label htmlFor={name} className="text-sm font-medium text-gray-700">
+      {label}
+    </label>
     {type === "textarea" ? (
       <textarea
         id={name}

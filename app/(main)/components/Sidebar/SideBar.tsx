@@ -20,7 +20,9 @@ const FOCUSABLE_SELECTOR =
 export default function SideBar() {
   const isSidebarOpen = useUiStore((state) => state.isSidebarOpen);
   const closeSidebar = useUiStore((state) => state.closeSidebar);
-  const toggleSidebarCollapsed = useUiStore((state) => state.toggleSidebarCollapsed);
+  const toggleSidebarCollapsed = useUiStore(
+    (state) => state.toggleSidebarCollapsed,
+  );
   const isSidebarCollapsed = useUiStore((state) => state.isSidebarCollapsed);
   const pathname = usePathname();
   const t = useTranslations("Navigation");
@@ -44,8 +46,8 @@ export default function SideBar() {
     role: "dialog" | "navigation";
     "aria-modal"?: "true";
   } = isDesktop
-      ? { role: "navigation" }
-      : { role: "dialog", "aria-modal": isSidebarOpen ? "true" : undefined };
+    ? { role: "navigation" }
+    : { role: "dialog", "aria-modal": isSidebarOpen ? "true" : undefined };
 
   // Desktop is a persistent navigation landmark; leaving mobile mode closes the drawer, which releases scroll lock
   useEffect(() => {
@@ -162,10 +164,11 @@ export default function SideBar() {
           <div
             onClick={dismiss}
             aria-hidden="true"
-            className={`fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 ${backdropTransition} xl:hidden ${isSidebarOpen
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none"
-              }`}
+            className={`fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 ${backdropTransition} xl:hidden ${
+              isSidebarOpen
+                ? "opacity-100 pointer-events-auto"
+                : "opacity-0 pointer-events-none"
+            }`}
           />
 
           {/* Sidebar container: modal dialog on mobile/tablet, plain navigation landmark on desktop */}
@@ -174,19 +177,22 @@ export default function SideBar() {
             ref={sidebarRef}
             id="propai-sidebar-nav"
             aria-label={t("mainNavigation")}
-            className={`fixed left-0 top-0 h-full w-64 bg-linear-to-b from-white via-white to-slate-50/50 border-r border-slate-200/80 flex flex-col items-center z-50 ${sidebarTransition} xl:translate-x-0 ${isDesktopCollapsed ? "xl:w-20" : "xl:w-64"
-              } ${isSidebarOpen
+            className={`fixed left-0 top-0 h-full w-64 bg-linear-to-b from-white via-white to-slate-50/50 border-r border-slate-200/80 flex flex-col items-center z-50 ${sidebarTransition} xl:translate-x-0 ${
+              isDesktopCollapsed ? "xl:w-20" : "xl:w-64"
+            } ${
+              isSidebarOpen
                 ? "translate-x-0 shadow-xl"
                 : "-translate-x-full max-xl:invisible"
-              }`}
+            }`}
           >
             <div className="flex flex-col  w-full">
               {isDesktop && (
                 <div
-                  className={`border-b   border-slate-200/70 py-3 flex items-center justify-end ${hasHydrated
-                    ? "transition-[padding] duration-300 motion-reduce:transition-none"
-                    : "transition-none duration-0"
-                    } ${isDesktopCollapsed ? "xl:pr-6" : "xl:pr-5"}`}
+                  className={`border-b   border-slate-200/70 py-3 flex items-center justify-end ${
+                    hasHydrated
+                      ? "transition-[padding] duration-300 motion-reduce:transition-none"
+                      : "transition-none duration-0"
+                  } ${isDesktopCollapsed ? "xl:pr-6" : "xl:pr-5"}`}
                 >
                   <button
                     type="button"
@@ -196,8 +202,9 @@ export default function SideBar() {
                   >
                     <GoSidebarCollapse
                       size={18}
-                      className={`transition-transform duration-300 ${isDesktopCollapsed ? "rotate-180 text-purple-600" : ""
-                        }`}
+                      className={`transition-transform duration-300 ${
+                        isDesktopCollapsed ? "rotate-180 text-purple-600" : ""
+                      }`}
                     />
                   </button>
                 </div>

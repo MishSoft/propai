@@ -1,4 +1,4 @@
-import { create } from "zustand"
+import { create } from "zustand";
 
 export interface NewBuyerNotificationPresentation {
   type: "NEW_BUYER";
@@ -31,4 +31,4 @@ export const useNotificationStore = create<NotificationStoreProps>((set) => ({
   isOpen: false,
   openNotifications: () => set({ isOpen: true }),
   closeNotifications: () => set({ isOpen: false }),
-}))
+}));

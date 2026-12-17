@@ -1,5 +1,6 @@
 "use client";
 
+import * as Select from "@radix-ui/react-select";
 import Image from "next/image";
 import { NextIntlClientProvider, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -7,7 +8,6 @@ import { BiUserCircle } from "react-icons/bi";
 import enMessages from "@/messages/en.json";
 import kaMessages from "@/messages/ka.json";
 import ruMessages from "@/messages/ru.json";
-import * as Select from "@radix-ui/react-select";
 import ContactForm from "./ContactForms";
 
 const messagesByLocale = {
@@ -69,10 +69,7 @@ function ContactPageContent({
     <div className="min-h-screen bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[16px_16px] bg-gray-50 px-4 py-10 font-sans sm:py-16">
       <div className="mx-auto max-w-2xl">
         <div className="mb-5 flex justify-end">
-          <Select.Root
-            value={locale}
-            onValueChange={onLocaleChange}
-          >
+          <Select.Root value={locale} onValueChange={onLocaleChange}>
             <Select.Trigger
               aria-label={t("language_label")}
               className="group/locale inline-flex min-h-10 min-w-32 items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm outline-none transition hover:border-blue-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 data-[state=open]:border-blue-500"
@@ -82,8 +79,18 @@ function ContactPageContent({
                 aria-hidden="true"
                 className="shrink-0 text-gray-400 transition-transform duration-200 group-data-[state=open]/locale:rotate-180"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 9-7 7-7-7" />
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="m19 9-7 7-7-7"
+                  />
                 </svg>
               </Select.Icon>
             </Select.Trigger>
@@ -125,7 +132,12 @@ function ContactPageContent({
           <div className="relative">
             <div className="relative h-28 w-28 overflow-hidden rounded-3xl border-4 border-white shadow-2xl transition-transform hover:scale-105">
               {agentImage ? (
-                <Image src={agentImage} alt={agentName} fill className="object-cover" />
+                <Image
+                  src={agentImage}
+                  alt={agentName}
+                  fill
+                  className="object-cover"
+                />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-indigo-600 text-4xl text-white">
                   <BiUserCircle aria-hidden="true" />
@@ -135,7 +147,9 @@ function ContactPageContent({
           </div>
 
           <div className="flex-1 text-center md:text-left">
-            <h1 className="text-3xl font-black tracking-tight text-slate-900">{agentName}</h1>
+            <h1 className="text-3xl font-black tracking-tight text-slate-900">
+              {agentName}
+            </h1>
             <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm font-medium md:justify-start">
               <div className="flex items-center gap-2 rounded-2xl border border-indigo-100/50 bg-indigo-50 px-4 py-2 text-indigo-700">
                 <BiUserCircle className="text-lg" aria-hidden="true" />

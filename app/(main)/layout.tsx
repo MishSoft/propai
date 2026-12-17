@@ -31,9 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       >
         <MobileHeader />
         <main className="p-4 sm:p-6 lg:p-10 w-full flex-1">
-          <div className="max-w-400 mx-auto">
-            {children}
-          </div>
+          <div className="max-w-400 mx-auto">{children}</div>
         </main>
       </div>
     </div>

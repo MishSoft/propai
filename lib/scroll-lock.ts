@@ -15,7 +15,8 @@ let savedScrollY = 0;
 // Fixed-body locking keeps touch and wheel scrolling of the page blocked on iOS Safari,
 // where `overflow: hidden` on body alone does not stop touchmove.
 export function lockBodyScroll(): () => void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return () => {};
+  if (typeof window === "undefined" || typeof document === "undefined")
+    return () => {};
 
   if (lockCount === 0) {
     const { body, documentElement } = document;
@@ -32,13 +33,14 @@ export function lockBodyScroll(): () => void {
       paddingRight: body.style.paddingRight,
     };
 
-    const currentPaddingRight = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
-    body.style.position = 'fixed';
+    const currentPaddingRight =
+      parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+    body.style.position = "fixed";
     body.style.top = `-${savedScrollY}px`;
-    body.style.left = '0';
-    body.style.right = '0';
-    body.style.width = '100%';
-    body.style.overflow = 'hidden';
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
     if (scrollbarWidth > 0) {
       body.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`;
     }

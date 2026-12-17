@@ -1,10 +1,10 @@
-"use client"
-import React, { useState } from 'react'
+"use client";
+import React, { useState } from "react";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 
 export default function PriceRange() {
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
   return (
     <section className="bg-white border border-slate-200 rounded-xl p-4 w-fit">
@@ -45,5 +45,5 @@ export default function PriceRange() {
         </div>
       </div>
     </section>
-  )
+  );
 }

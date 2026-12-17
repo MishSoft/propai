@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
-import db from "@/lib/db";
 import bcrypt from "bcrypt";
-import { requireAuth, handleApiError } from "@/lib/auth-helpers";
+import { NextResponse } from "next/server";
+import { handleApiError, requireAuth } from "@/lib/auth-helpers";
+import db from "@/lib/db";
 import { logger } from "@/lib/logger";
 import { password_validation } from "@/lib/validations/password.schema";
 

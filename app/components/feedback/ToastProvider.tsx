@@ -1,16 +1,16 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
 import { IoClose } from "react-icons/io5";
-import { useTranslations } from "next-intl";
 
 export type ToastVariant = "success" | "error" | "info";
 
@@ -94,8 +94,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const api: ToastApi = {
     show,
-    success: (message, options) => show({ ...options, message, variant: "success" }),
-    error: (message, options) => show({ ...options, message, variant: "error" }),
+    success: (message, options) =>
+      show({ ...options, message, variant: "success" }),
+    error: (message, options) =>
+      show({ ...options, message, variant: "error" }),
     info: (message, options) => show({ ...options, message, variant: "info" }),
     dismiss,
   };
@@ -135,7 +137,13 @@ function ToastWithTimer({
     }
   }, [duration, onDismiss, toast.id]);
 
-  return <ToastItem toast={toast} onDismiss={onDismiss} dismissLabel={dismissLabel} />;
+  return (
+    <ToastItem
+      toast={toast}
+      onDismiss={onDismiss}
+      dismissLabel={dismissLabel}
+    />
+  );
 }
 
 export function useToast(): ToastApi {
